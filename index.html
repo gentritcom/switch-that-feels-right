@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>The switch that feels right</title>
+  <meta name="description" content="Two on/off switches that look the same. One moves like the switch on a Mac.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="switch.css">
+  <link rel="stylesheet" href="page.css">
+  <script src="page.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Almost right still feels wrong.</h1>
+      <p class="lead">Press both. Your hand notices the difference before you can explain it.</p>
+    </header>
+
+    <div class="pair">
+      <div class="side">
+        <label for="copy">The copy</label>
+        <div class="stage">
+          <input class="switch copy" id="copy" type="checkbox" role="switch" checked>
+          <div class="path" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="side">
+        <label for="real">The real one</label>
+        <div class="stage">
+          <input class="switch" id="real" type="checkbox" role="switch" checked>
+          <div class="path" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="words">
+      <div>
+        <p class="both" hidden>
+          <button type="button" data-speed="1">Press both</button>
+          <button type="button" data-speed="6">Press both, slowed down</button>
+        </p>
+        <p class="small">Each dash is a moment of the movement. Orange is where it goes slightly too far, then settles.</p>
+      </div>
+      <div>
+        <p>In a picture they’re the same switch. Only one of them moves the way your thumb expects. The other makes you think about a switch.</p>
+        <p>You were on your way to the kettle.</p>
+      </div>
+    </div>
+
+    <footer class="small">
+      <p>From my <a href="https://gentrit.com/good-design/?from=github">Good Design</a> page. Size and movement read from the switch in macOS 26. The orange is mine. Apple is not involved.</p>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,147 @@
+/* An on/off switch with the size and movement of the one in macOS 26.
+
+   <label>
+     Morning alarm
+     <input class="switch" type="checkbox" role="switch">
+   </label>
+*/
+
+.switch {
+  /* One point of the Mac switch. Make it larger and everything follows. */
+  --switch-unit: 1px;
+  --switch-color: #ff5a1a;
+
+  /* The movement. It goes 4.5% too far, then settles. */
+  --switch-delay: 6.2ms;
+  --switch-on-time: 474.4ms;
+  --switch-off-time: 459.4ms;
+  --switch-on: linear(
+    0, 0.0118, 0.0437, 0.0909, 0.1493, 0.2153, 0.2859, 0.3585, 0.4312, 0.5022,
+    0.5703, 0.6345, 0.6941, 0.7487, 0.798, 0.8421, 0.8809, 0.9146, 0.9435,
+    0.9679, 0.9881, 1.0045, 1.0176, 1.0276, 1.035, 1.0401, 1.0432, 1.0448,
+    1.045, 1.0442, 1.0425, 1.0402, 1.0374, 1.0344, 1.0312, 1.0279, 1.0246,
+    1.0214, 1.0184, 1.0156, 1
+  );
+  --switch-off: linear(
+    0, 0.0111, 0.0411, 0.0859, 0.1414, 0.2045, 0.2723, 0.3424, 0.4129, 0.4823,
+    0.5491, 0.6126, 0.672, 0.7269, 0.7768, 0.8219, 0.8619, 0.8971, 0.9276,
+    0.9537, 0.9758, 0.994, 1.0088, 1.0206, 1.0296, 1.0362, 1.0408, 1.0436,
+    1.0449, 1.045, 1.0441, 1.0425, 1.0402, 1.0376, 1.0346, 1.0315, 1.0283,
+    1.0252, 1.0221, 1.0191, 1
+  );
+
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+  position: relative;
+  flex: none;
+  display: inline-block;
+  width: calc(54 * var(--switch-unit));
+  height: calc(24 * var(--switch-unit));
+  margin: 0;
+  vertical-align: middle;
+  overflow: clip;
+  border-radius: calc(12 * var(--switch-unit));
+  color: inherit;
+  background-color: rgb(0 0 0 / 0.098);
+  background-color: light-dark(rgb(0 0 0 / 0.098), rgb(255 255 255 / 0.098));
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The knob */
+.switch::before {
+  content: "";
+  position: absolute;
+  top: calc(2 * var(--switch-unit));
+  inset-inline-start: calc(2 * var(--switch-unit));
+  width: calc(32 * var(--switch-unit));
+  height: calc(20 * var(--switch-unit));
+  border-radius: calc(10 * var(--switch-unit));
+  background-color: #fff;
+  box-shadow:
+    0 calc(1 * var(--switch-unit)) calc(4 * var(--switch-unit)) rgb(0 0 0 / 0.1),
+    0 calc(3 * var(--switch-unit)) calc(24 * var(--switch-unit)) rgb(0 0 0 / 0.1);
+  translate: 0;
+}
+
+.switch:checked {
+  background-color: var(--switch-color);
+}
+
+.switch:checked::before {
+  translate: calc(18 * var(--switch-unit));
+}
+
+/* Right to left, the knob travels the other way. */
+.switch:dir(rtl):checked::before {
+  translate: calc(-18 * var(--switch-unit));
+}
+
+.switch:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+.switch:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* People who asked for less motion get none: the switch is simply on or off. */
+@media (prefers-reduced-motion: no-preference) {
+  .switch {
+    transition: background-color 200ms ease;
+  }
+
+  .switch::before {
+    transition: translate var(--switch-off-time) var(--switch-off) var(--switch-delay);
+  }
+
+  .switch:checked::before {
+    transition: translate var(--switch-on-time) var(--switch-on) var(--switch-delay);
+  }
+}
+
+/* An edge for people who asked for more contrast. */
+@media (prefers-contrast: more) {
+  .switch {
+    box-shadow: inset 0 0 0 1px currentColor;
+  }
+}
+
+/* Windows contrast themes: their colours, same shapes. */
+@media (forced-colors: active) {
+  .switch {
+    forced-color-adjust: none;
+    background-color: Canvas;
+    box-shadow: inset 0 0 0 1px CanvasText;
+  }
+
+  .switch::before {
+    background-color: CanvasText;
+    box-shadow: none;
+  }
+
+  .switch:checked {
+    background-color: Highlight;
+  }
+
+  .switch:checked::before {
+    background-color: HighlightText;
+  }
+
+  .switch:focus-visible {
+    outline-color: CanvasText;
+  }
+
+  .switch:disabled {
+    opacity: 1;
+    box-shadow: inset 0 0 0 1px GrayText;
+  }
+
+  .switch:disabled::before {
+    background-color: GrayText;
+  }
+}

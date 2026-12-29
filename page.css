@@ -1,0 +1,268 @@
+/* The page around the two switches. To use the switch, you only need switch.css. */
+
+:root {
+  --page: #f7f6f3;
+  --ink: #1d1d1f;
+  --quiet: #66656a;
+  --line: #d6d3cb;
+  --orange: #ff5a1a;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0a0a0b;
+    --ink: #f5f5f7;
+    --quiet: #a1a1a6;
+    --line: #3a3a3d;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 19px/1.5 system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+main {
+  max-width: 1120px;
+  margin: auto;
+  padding: clamp(48px, 7vw, 88px) clamp(20px, 5vw, 56px) 56px;
+}
+
+h1 {
+  max-width: 15em;
+  margin: 0;
+  font-size: clamp(34px, 4.4vw, 56px);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+p {
+  max-width: 32em;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+p + p {
+  margin-top: 16px;
+}
+
+.lead {
+  max-width: 25em;
+  margin-top: 20px;
+  font-size: clamp(21px, 2vw, 25px);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.small {
+  color: var(--quiet);
+  font-size: 16px;
+}
+
+/* The copy has the same shape. Only its movement is different. */
+.copy {
+  --switch-delay: 0ms;
+  --switch-on-time: 220ms;
+  --switch-off-time: 220ms;
+  --switch-on: cubic-bezier(0.2, 0, 0, 1);
+  --switch-off: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.pair,
+.words {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px clamp(32px, 8vw, 112px);
+}
+
+.pair {
+  --dash: 20px;
+  margin-top: clamp(40px, 5vw, 64px);
+}
+
+.side {
+  container-type: inline-size;
+}
+
+.side label {
+  display: inline-block;
+  margin-bottom: 16px;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.stage {
+  --unit: min(7.4px, 100cqi / 54);
+}
+
+.stage .switch {
+  --switch-unit: var(--unit);
+  display: block;
+}
+
+/* The movement, drawn: time runs down, one dash for every sixtieth of a second.
+   The thin line is where the knob comes to rest. */
+.path {
+  position: relative;
+  width: calc(54 * var(--unit));
+  height: 180px;
+  margin-top: 24px;
+}
+
+.path::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc((18 + 18 * var(--end, 1)) * var(--unit));
+  width: 1px;
+  height: calc(var(--rows, 0) * 6px);
+  background: var(--line);
+}
+
+.path i {
+  position: absolute;
+  top: calc(var(--row) * 6px);
+  inset-inline-start: calc((18 + 18 * var(--at)) * var(--unit) - var(--dash));
+  width: var(--dash);
+  height: 2px;
+  border-radius: 1px;
+  background: var(--ink);
+}
+
+/* On the way back the knob leads with its other side. */
+.path.back i {
+  margin-inline-start: var(--dash);
+}
+
+.path i.past {
+  background: var(--orange);
+}
+
+.words {
+  margin-top: 36px;
+}
+
+.both {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  margin: -10px 0 12px;
+}
+
+.both[hidden] {
+  display: none;
+}
+
+.both + p {
+  margin-top: 0;
+}
+
+button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--orange);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+button:active {
+  opacity: 0.6;
+}
+
+@media (hover: hover) {
+  button:hover {
+    text-decoration-thickness: 3px;
+  }
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+footer {
+  margin-top: 64px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+footer p {
+  max-width: 44em;
+}
+
+/* On a phone the switches stay next to each other, so both fit under one thumb. */
+@media (max-width: 720px) {
+  .pair {
+    --dash: 12px;
+    gap: 20px;
+  }
+
+  .side label {
+    font-size: 20px;
+  }
+
+  .words {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* With no movement there is nothing to slow down. */
+@media (prefers-reduced-motion: reduce) {
+  [data-speed="6"] {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .path.run i {
+    animation: appear 120ms ease both;
+    animation-delay: calc(var(--row) * 1000ms / 60);
+  }
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  .path i,
+  .path::before {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+
+  .path i.past {
+    background: Highlight;
+  }
+}
